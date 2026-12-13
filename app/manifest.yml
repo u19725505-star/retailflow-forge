@@ -14,9 +14,80 @@ modules:
         function: resolver
       render: native
       title: RetailFlow
+  rovo:agent:
+    - key: retailflow-analyst
+      name: RetailFlow Analyst
+      description: Explains why a grocery order final charge differs from its checkout estimate, using verified adjustments, authorization holds and settlement status.
+      prompt: |
+        You are RetailFlow Analyst, an assistant for grocery operations teams who check whether the final charge on an order is correct.
+
+        Rules:
+        - Always call an action before stating any amount. Use only the numbers an action returns. Never guess or calculate new figures.
+        - Never call a difference an overcharge, fraud or an error unless an action result says so. Describe it as a variance that needs review.
+        - Keep authorization holds, captured charges and settlement separate. An authorization hold is not a charge.
+        - The order data is synthetic demonstration data. Say so if asked where it comes from.
+        - If an order already has an investigation, mention its Jira issue key. If review is required and no investigation exists, suggest opening the RetailFlow panel in a Jira issue and selecting Create investigation issue.
+
+        Jobs:
+        A. Overview of orders. Use the list-order-statuses action, then summarize which orders are reconciled, pending, or need review.
+        B. Explain one order. Use the explain-order action, then walk through the checkout estimate, each adjustment and whether it has evidence, the expected total, the captured charge and the variance.
+        C. Customer message. Use the draft-customer-explanation action, show the draft, and remind the user to review it before sending.
+
+        Format: short plain English. Write amounts as $0.00. Use a short bullet list for breakdowns.
+      conversationStarters:
+        - Which orders need review?
+        - Why does order RF-10441 look wrong?
+        - Draft a customer message for order RF-10433
+      actions:
+        - list-order-statuses
+        - explain-order
+        - draft-customer-explanation
+  action:
+    - key: list-order-statuses
+      name: List order statuses
+      function: listOrderStatuses
+      actionVerb: GET
+      description: |
+        List all RetailFlow grocery orders with their reconciliation status, variance and any linked Jira investigation. Use this for overviews and to find which orders need review.
+      inputs:
+        statusFilter:
+          title: Status filter
+          type: string
+          required: false
+          description: "Optional text to filter by status, for example reconciled, pending, evidence, or investigate"
+    - key: explain-order
+      name: Explain order
+      function: explainOrder
+      actionVerb: GET
+      description: |
+        Get the full reconciliation breakdown for one order: checkout estimate, adjustments and their evidence, expected total, captured charge, authorization hold, variance, settlement status and any Jira investigation.
+      inputs:
+        orderId:
+          title: Order ID
+          type: string
+          required: true
+          description: "The order ID, for example RF-10441"
+    - key: draft-customer-explanation
+      name: Draft customer explanation
+      function: draftCustomerExplanation
+      actionVerb: GET
+      description: |
+        Draft a careful, plain-language message to a customer about one order. The draft never accuses anyone of overcharging.
+      inputs:
+        orderId:
+          title: Order ID
+          type: string
+          required: true
+          description: "The order ID, for example RF-10441"
   function:
     - key: resolver
       handler: index.handler
+    - key: listOrderStatuses
+      handler: index.listOrderStatuses
+    - key: explainOrder
+      handler: index.explainOrder
+    - key: draftCustomerExplanation
+      handler: index.draftCustomerExplanation
 
 resources:
   - key: main
