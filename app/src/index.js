@@ -173,6 +173,56 @@ const readInvestigation = async (orderId) => {
   }
 };
 
+// Chooses where to create an investigation issue and which issue type to use,
+// so the app works on any Jira site, not only one with a project called ROA.
+// Inside an issue it uses that issue's own project. From the dashboard it
+// prefers a project called ROA, then a software project, then a business
+// project, then any project the user can see.
+const chooseTarget = async (sourceKey) => {
+  let projectKey = sourceKey ? sourceKey.split('-')[0] : null;
+
+  if (!projectKey) {
+    try {
+      const search = await api
+        .asUser()
+        .requestJira(route`/rest/api/3/project/search?maxResults=50&orderBy=name`);
+      if (search.ok) {
+        const data = await search.json();
+        const projects = data.values ?? [];
+        const preferred =
+          projects.find((project) => project.key === 'ROA') ??
+          projects.find((project) => project.projectTypeKey === 'software') ??
+          projects.find((project) => project.projectTypeKey === 'business') ??
+          projects[0];
+        projectKey = preferred?.key ?? null;
+      }
+    } catch (searchError) {
+      console.error('Could not search projects', searchError);
+    }
+  }
+
+  if (!projectKey) {
+    return null;
+  }
+
+  let issueTypeName = 'Task';
+  try {
+    const projectResponse = await api
+      .asUser()
+      .requestJira(route`/rest/api/3/project/${projectKey}`);
+    if (projectResponse.ok) {
+      const project = await projectResponse.json();
+      const types = (project.issueTypes ?? []).filter((type) => !type.subtask);
+      const task = types.find((type) => type.name === 'Task');
+      issueTypeName = (task ?? types[0])?.name ?? 'Task';
+    }
+  } catch (typeError) {
+    console.error('Could not read project issue types', typeError);
+  }
+
+  return { projectKey, issueTypeName };
+};
+
 resolver.define('listOrders', async () => {
   const rows = await Promise.all(
     ORDERS.map(async (order) => {
@@ -272,7 +322,14 @@ resolver.define('createInvestigation', async ({ payload }) => {
   }
 
   const sourceKey = payload?.issueKey ?? null;
-  const projectKey = sourceKey ? sourceKey.split('-')[0] : 'ROA';
+  const target = await chooseTarget(sourceKey);
+  if (!target) {
+    return {
+      ok: false,
+      message:
+        'No Jira project is available to create the investigation in. Open an issue in a project you can access and try again from its RetailFlow panel.',
+    };
+  }
 
   const adjustmentParagraphs = order.adjustments.map((adjustment) =>
     paragraph(
@@ -282,244 +339,12 @@ resolver.define('createInvestigation', async ({ payload }) => {
 
   const body = {
     fields: {
-      project: { key: projectKey },
-      issuetype: { name: 'Task' },
+      project: { key: target.projectKey },
+      issuetype: { name: target.issueTypeName },
       summary: investigationTitle(result.status, order.orderId, result.variance),
       description: {
         type: 'doc',
         version: 1,
         content: [
           paragraph(
-            `RetailFlow flagged order ${order.orderId} (${order.orderType}) for review. This is synthetic demonstration data.`,
-          ),
-          paragraph(`Status: ${result.statusLabel}`),
-          paragraph(`Checkout estimate: ${money(order.checkoutEstimate)}`),
-          ...adjustmentParagraphs,
-          paragraph(`Expected final total: ${money(result.expected)}`),
-          paragraph(`Recorded captured charge: ${money(order.capturedCharge)}`),
-          paragraph(`Variance: ${money(result.variance)}`),
-          paragraph(`Settlement status: ${order.settlementStatus}`),
-          paragraph(result.explanation),
-          paragraph(
-            'A difference is not by itself an overcharge or a loss. Review the fulfillment and payment evidence, and separate authorization holds, captured charges, and settlement, before drawing a conclusion.',
-          ),
-        ],
-      },
-    },
-  };
-
-  const response = await api
-    .asUser()
-    .requestJira(route`/rest/api/3/issue`, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(body),
-    });
-
-  if (!response.ok) {
-    const detail = await response.text();
-    return {
-      ok: false,
-      message: `Jira rejected the request (${response.status}).`,
-      detail: detail.slice(0, 500),
-    };
-  }
-
-  const created = await response.json();
-
-  // Ask Jira for the real site address. The "self" link in the create
-  // response points at the API gateway, which gives a 404 when opened.
-  let origin = '';
-  try {
-    const info = await api
-      .asApp()
-      .requestJira(route`/rest/api/3/serverInfo`);
-    if (info.ok) {
-      const serverInfo = await info.json();
-      origin = new URL(serverInfo.baseUrl).origin;
-    }
-  } catch (infoError) {
-    origin = '';
-  }
-
-  let linked = false;
-  if (sourceKey) {
-    try {
-      const linkResponse = await api
-        .asUser()
-        .requestJira(route`/rest/api/3/issueLink`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: { name: 'Relates' },
-            inwardIssue: { key: created.key },
-            outwardIssue: { key: sourceKey },
-          }),
-        });
-      linked = linkResponse.ok;
-    } catch (linkError) {
-      linked = false;
-    }
-  }
-
-  const record = {
-    key: created.key,
-    url: `${origin}/browse/${created.key}`,
-    linked,
-    linkedFrom: sourceKey,
-    orderId: order.orderId,
-    createdAt: new Date().toISOString(),
-  };
-
-  // Remember this investigation so the button cannot create a duplicate.
-  let remembered = true;
-  try {
-    await kvs.set(investigationStorageKey(order.orderId), record);
-  } catch (storageError) {
-    console.error('Could not store investigation record', storageError);
-    remembered = false;
-  }
-
-  return { ok: true, existing: false, remembered, ...record };
-});
-
-export const handler = resolver.getDefinitions();
-
-// ---------------------------------------------------------------------------
-// Rovo agent actions. These read the same reconciliation engine as the panel
-// and dashboard. They never change data.
-// ---------------------------------------------------------------------------
-
-// Accepts "RF-10441", "rf-10441", "RF 10441" or just "10441".
-const normalizeOrderId = (raw) => {
-  const text = String(raw ?? '')
-    .trim()
-    .toUpperCase()
-    .replace(/[\s_]+/g, '-');
-  if (/^\d{4,6}$/.test(text)) {
-    return `RF-${text}`;
-  }
-  return text;
-};
-
-const lookupOrderForAction = (payload) => {
-  const orderId = normalizeOrderId(payload?.orderId);
-  const order = ORDERS.find((entry) => entry.orderId === orderId) ?? null;
-  return { orderId, order };
-};
-
-const unknownOrderMessage = (orderId) =>
-  `Order ${orderId || '(none given)'} was not found. Known orders: ${ORDERS.map((entry) => entry.orderId).join(', ')}.`;
-
-const adjustmentSummary = (order) =>
-  order.adjustments
-    .map((adjustment) => `${adjustment.label.toLowerCase()} (${money(adjustment.amount)})`)
-    .join('; ');
-
-// Deterministic, careful customer wording. Never accuses anyone of overcharging.
-const customerMessage = (order, result) => {
-  const id = order.orderId;
-  const unverified = order.adjustments
-    .filter((adjustment) => !adjustment.verified)
-    .map((adjustment) => adjustment.label.toLowerCase())
-    .join('; ');
-
-  switch (result.status) {
-    case 'reconciled':
-      return order.adjustments.length === 0
-        ? `Hello, here is an update on order ${id}. Your final total of ${money(order.capturedCharge)} matches your checkout estimate, and there were no adjustments.`
-        : `Hello, here is an update on order ${id}. Your final total of ${money(order.capturedCharge)} differs from your checkout estimate of ${money(order.checkoutEstimate)} because of these verified adjustments: ${adjustmentSummary(order)}.`;
-    case 'pending_settlement':
-      return `Hello, here is an update on order ${id}. The ${money(order.authorizationHold)} you may see on your card is a temporary authorization hold, not a charge. Nothing has been captured yet. Once the order settles, the final amount is expected to be ${money(result.expected)}, after these adjustments: ${adjustmentSummary(order)}.`;
-    case 'evidence_review':
-      return `Hello, here is an update on order ${id}. Your charge of ${money(order.capturedCharge)} matches the expected total. We are still confirming one adjustment (${unverified}) and will let you know once it is confirmed. No action is needed from you.`;
-    default:
-      return `Hello, here is an update on order ${id}. The amount charged, ${money(order.capturedCharge)}, differs from the ${money(result.expected)} we expected for this order. We are reviewing it now and will update you once we have confirmed what happened. No action is needed from you right now.`;
-  }
-};
-
-export const listOrderStatuses = async (payload) => {
-  const filter = String(payload?.statusFilter ?? '')
-    .trim()
-    .toLowerCase();
-
-  const rows = await Promise.all(
-    ORDERS.map(async (order) => {
-      const result = assess(order);
-      const investigation = await readInvestigation(order.orderId);
-      return {
-        orderId: order.orderId,
-        orderType: order.orderType,
-        status: result.statusLabel,
-        statusCode: result.status,
-        needsReview: result.reviewRequired,
-        varianceUsd: result.varianceApplicable ? toDollars(result.variance) : null,
-        varianceNote: result.varianceApplicable ? null : 'Nothing captured yet',
-        investigation: investigation?.key ?? null,
-      };
-    }),
-  );
-
-  const orders = filter
-    ? rows.filter(
-        (row) =>
-          row.status.toLowerCase().includes(filter) || row.statusCode.includes(filter),
-      )
-    : rows;
-
-  return { dataMode: DATA_MODE, count: orders.length, orders };
-};
-
-export const explainOrder = async (payload) => {
-  const { orderId, order } = lookupOrderForAction(payload);
-  if (!order) {
-    return unknownOrderMessage(orderId);
-  }
-
-  const result = assess(order);
-  const investigation = await readInvestigation(order.orderId);
-
-  return {
-    dataMode: DATA_MODE,
-    orderId: order.orderId,
-    orderType: order.orderType,
-    status: result.statusLabel,
-    checkoutEstimateUsd: toDollars(order.checkoutEstimate),
-    adjustments: order.adjustments.map((adjustment) => ({
-      label: adjustment.label,
-      amountUsd: toDollars(adjustment.amount),
-      evidenceAttached: adjustment.verified,
-    })),
-    expectedFinalTotalUsd: toDollars(result.expected),
-    capturedChargeUsd: toDollars(order.capturedCharge),
-    authorizationHoldUsd: toDollars(order.authorizationHold),
-    varianceUsd: result.varianceApplicable ? toDollars(result.variance) : null,
-    varianceNote: result.varianceApplicable ? null : 'Nothing captured yet',
-    settlementStatus: order.settlementStatus,
-    explanation: result.explanation,
-    investigation: investigation ? { key: investigation.key, url: investigation.url } : null,
-    guidance:
-      'A difference is not by itself an overcharge or a loss. Keep authorization holds, captured charges and settlement separate, and only use the numbers above.',
-  };
-};
-
-export const draftCustomerExplanation = async (payload) => {
-  const { orderId, order } = lookupOrderForAction(payload);
-  if (!order) {
-    return unknownOrderMessage(orderId);
-  }
-
-  const result = assess(order);
-
-  return {
-    dataMode: DATA_MODE,
-    orderId: order.orderId,
-    status: result.statusLabel,
-    draftMessage: customerMessage(order, result),
-    reminder:
-      'Draft only. A person should review this message before it is sent to a customer.',
-  };
-};
+            `RetailFlow flagged order ${order.orderId} (${order.orderType}) for review. This is synthetic demonstration
