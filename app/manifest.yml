@@ -69,7 +69,7 @@ modules:
           description: "The order ID, for example RF-10441"
     - key: draft-customer-explanation
       name: Draft customer explanation
-      function: draftCustomerExplanation
+      function: draftCustomerNote
       actionVerb: GET
       description: |
         Draft a careful, plain-language message to a customer about one order. The draft never accuses anyone of overcharging.
@@ -86,7 +86,7 @@ modules:
       handler: index.listOrderStatuses
     - key: explainOrder
       handler: index.explainOrder
-    - key: draftCustomerExplanation
+    - key: draftCustomerNote
       handler: index.draftCustomerExplanation
 
 resources:
