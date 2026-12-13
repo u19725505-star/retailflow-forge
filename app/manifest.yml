@@ -83,11 +83,11 @@ modules:
     - key: resolver
       handler: index.handler
     - key: listOrderStatuses
-      handler: index.listOrderStatuses
+      handler: actions.listOrderStatuses
     - key: explainOrder
-      handler: index.explainOrder
+      handler: actions.explainOrder
     - key: draftCustomerNote
-      handler: index.draftCustomerExplanation
+      handler: actions.draftCustomerExplanation
 
 resources:
   - key: main
