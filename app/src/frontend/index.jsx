@@ -192,7 +192,7 @@ const OrderDetail = ({ orderId, issueKey, onInvestigationChange }) => {
 const IssuePanel = ({ issueKey }) => {
   const [orders, setOrders] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
-  const [matched, setMatched] = useState(false);
+  const [matchedId, setMatchedId] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -206,7 +206,7 @@ const IssuePanel = ({ issueKey }) => {
         if (!active) return;
         setOrders(list?.orders ?? []);
         setSelectedId(match?.orderId ?? DEFAULT_ORDER_ID);
-        setMatched(Boolean(match?.matched));
+        setMatchedId(match?.matched ? match.orderId : null);
       })
       .catch((reason) => {
         if (active) setError(reason?.message ?? 'Unable to load orders.');
@@ -240,8 +240,8 @@ const IssuePanel = ({ issueKey }) => {
       <Stack space="space.050">
         <Text>Grocery order, fulfillment and payment assurance</Text>
         <Text>Jira issue {issueKey}</Text>
-        {matched ? (
-          <Text>This issue is the investigation for order {selectedId}.</Text>
+        {matchedId ? (
+          <Text>This issue is the investigation for order {matchedId}.</Text>
         ) : null}
       </Stack>
 
@@ -263,6 +263,9 @@ const Dashboard = () => {
   const [error, setError] = useState(null);
   const [selectedId, setSelectedId] = useState(DEFAULT_ORDER_ID);
   const [refreshCount, setRefreshCount] = useState(0);
+  const [detailVersion, setDetailVersion] = useState(0);
+  const [resetting, setResetting] = useState(false);
+  const [resetMessage, setResetMessage] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -277,6 +280,25 @@ const Dashboard = () => {
       active = false;
     };
   }, [refreshCount]);
+
+  const resetRecords = async () => {
+    setResetting(true);
+    setResetMessage(null);
+    try {
+      const result = await invoke('resetDemoRecords');
+      setResetMessage(
+        result?.ok
+          ? 'Demo records cleared. Jira issues were not deleted.'
+          : 'Some records could not be cleared. Please try again.',
+      );
+      setRefreshCount((count) => count + 1);
+      setDetailVersion((count) => count + 1);
+    } catch (reason) {
+      setResetMessage(reason?.message ?? 'Could not reset demo records.');
+    } finally {
+      setResetting(false);
+    }
+  };
 
   if (error) {
     return (
@@ -332,11 +354,23 @@ const Dashboard = () => {
       </Stack>
 
       <OrderDetail
-        key={selectedId}
+        key={`${selectedId}-${detailVersion}`}
         orderId={selectedId}
         issueKey={null}
         onInvestigationChange={() => setRefreshCount((count) => count + 1)}
       />
+
+      <Stack space="space.100">
+        <Heading size="small">Demo tools</Heading>
+        <Button isDisabled={resetting} onClick={resetRecords}>
+          {resetting ? 'Resetting…' : 'Reset demo records'}
+        </Button>
+        <Text>
+          Clears RetailFlow’s saved investigation links so the create flow can
+          be repeated. Jira issues are not deleted.
+        </Text>
+        {resetMessage ? <Text>{resetMessage}</Text> : null}
+      </Stack>
     </Stack>
   );
 };
