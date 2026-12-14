@@ -1,5 +1,6 @@
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
+import { kvs } from '@forge/kvs';
 import {
   DATA_MODE,
   DEFAULT_ORDER_ID,
@@ -236,6 +237,24 @@ resolver.define('createInvestigation', async ({ payload }) => {
   }
 
   return { ok: true, existing: false, remembered, ...record };
+});
+
+// Demo tool: clears RetailFlow's saved investigation links so the create flow
+// can be repeated. It does not delete any Jira issues. The key format must
+// match investigationStorageKey in core.js.
+resolver.define('resetDemoRecords', async () => {
+  const results = await Promise.all(
+    ORDERS.map(async (order) => {
+      try {
+        await kvs.delete(`investigation-${order.orderId}`);
+        return true;
+      } catch (deleteError) {
+        console.error('Could not clear stored investigation', deleteError);
+        return false;
+      }
+    }),
+  );
+  return { ok: results.every(Boolean), cleared: results.filter(Boolean).length };
 });
 
 export const handler = resolver.getDefinitions();
