@@ -1,84 +1,180 @@
 # RetailFlow
 
-**Grocery order, fulfillment and payment assurance for Jira.** A Forge app with a Rovo agent, built for Atlassian Codegeist 2026.
+**Grocery Order, Fulfillment & Payment Assurance for Jira**
 
-RetailFlow helps grocery operations teams answer one question quickly: *why does this order's final charge differ from its checkout estimate, and what should we do about it?* It reconciles each order's adjustments, authorization holds, captured charge and settlement status, flags what needs review, and turns a flagged order into a traceable Jira investigation in one tap.
+A Forge app with a Rovo agent, built for **Atlassian Codegeist 2026**.
 
-It never calls a difference an "overcharge". A mismatch is a reason to review the evidence, not proof of a loss.
+RetailFlow helps grocery operations teams answer one important question:
 
-> All orders in this app are **synthetic demonstration data**. No real retailer, customer or payment data is used.
+*Why does an order's final charge differ from its checkout estimate, and what should we do about it?*
 
-## Install
+RetailFlow reconciles order adjustments, authorization holds, captured charges, and settlement status. It identifies transactions requiring review and turns flagged orders into traceable Jira investigations with a single action.
 
-Installation link (Jira): Click here to install RetailFlow
-You need to be a Jira site admin to install. The consent screen lists the permissions below.
+**A mismatch is a reason to investigate, not proof of an overcharge.**
 
-## Try it in 3 minutes
+> **Demo data notice:** All orders in this application are synthetic demonstration data. No real retailer, customer, or payment data is used.
 
-1. **Install** with the link above, then open **Apps > RetailFlow** in Jira's sidebar.
-2. **Dashboard.** Six orders, colour-coded: two reconciled, one pending, three that need review. Tap **View** on any order for its full breakdown.
-3. **Look at RF-10441.** The captured charge ($140.30) is exactly twice the expected total ($70.15), so RetailFlow flags a possible duplicate capture and says to verify against payment records.
-4. **Open any Jira work item.** The RetailFlow panel appears in the issue view. Choose **RF-10428** in its dropdown.
-5. **Tap "Create investigation issue".** RetailFlow creates a Jira issue with the full breakdown and links it back to the work item you were viewing. Open the work item's "Linked work items" to see it.
-6. **Open the panel again.** It says an investigation already exists. RetailFlow remembers, so there are never duplicates.
-7. **Repeat anytime.** On the dashboard, scroll to **Demo tools** and tap **Reset demo records**. This clears RetailFlow's saved links (not your Jira issues).
+---
 
-### Rovo agent (needs a Rovo-enabled site)
+## Install RetailFlow
 
-The dashboard, panel and issue creation work on any Jira Cloud site. The agent needs Rovo to be enabled on the site.
+[**Click here to install RetailFlow in Jira**](https://developer.atlassian.com/console/install/6ebd901c-1cc3-4eef-999a-36c00e2828c6?signature=AYABeLM8wmaSsHuBvKalOM6O2FwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBpzJPhu585600mvLzvGw%2FaQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE9r2HQOm6spFDVeeAIBEIA7Z%2BxbqxdgKIp2%2FnmVLnxrUUR5TRSboJa%2FGtluPvku2ek4b8ZhQw84DulDH4rqecpEZvxfstEbomTqV1IAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF10Zd6oWS%2FTvezl7mADlbyAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMBppKbGDvMB6Eib5tAgEQgDtYUhOXPOEqwfsk6koipbqCpYdONDbqYWkcFbiIF9WaSutpNZmc3iGMZi6F8kyfjkdGS84jErAojQQGCAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAW8WbaDVdQAvUbC0PFc9UrUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxOtqtVU%2Bt%2Brfbj260CARCAO38M7D1W7qKzs7nKEMNT3L1epRFP6zl%2BBxPvhNgV0TssiWessTu8WUkUwi3semrX9AzMEDX2lucfUjCiAgAAAAAMAAAQAAAAAAAAAAAAAAAAADd%2BiLP6tHhG%2Baj0DjmoDjT%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL%2FT0dAzokWxGNUtoRoiLUwEXT1nNVBdyuOQZyCDf9bwl5cbHuhR%2FYKcgOizPU8DgDXGV30IbaMOa%2BdGZsgIKmkTjY%3D&product=jira))
 
-Open **Rovo**, go to **Agents**, choose **RetailFlow Analyst**, and try:
+You must be a Jira site administrator to install the application. The Atlassian consent screen displays the requested permissions.
 
-- *Which orders need review?*
-- *Why does order RF-10441 look wrong?*
-- *Draft a customer message for order RF-10433*, then *make it more concise* or *add an apology*.
+## Try RetailFlow in 3 Minutes
 
-## The six demo orders
+1. **Install the app.** Use the installation link above, then navigate to **Apps → RetailFlow** in your Jira sidebar.
+2. **Explore the dashboard.** Six demonstration orders are displayed with color-coded reconciliation statuses:
+   - Two reconciled.
+   - One pending.
+   - Three requiring review.
+3. **Inspect RF-10441.** Its captured charge ($140.30) is exactly twice the expected total ($70.15). RetailFlow flags a possible duplicate capture and recommends verification against payment records.
+4. **Open any Jira work item.** The RetailFlow panel appears in the issue view. Select **RF-10428** from the order dropdown.
+5. **Create an investigation.** Select **Create investigation issue**. RetailFlow creates a Jira issue containing the reconciliation breakdown and links it to the work item you were viewing.
+6. **Verify duplicate protection.** Open the panel again. RetailFlow recognizes the existing investigation and prevents duplicate creation.
+7. **Reset the demonstration.** Return to the dashboard, scroll to **Demo tools**, and select **Reset demo records**. This clears RetailFlow's saved investigation links, not your Jira issues.
 
-| Order | What it demonstrates |
+## Rovo Agent
+
+**RetailFlow Analyst** brings conversational order investigation to Jira through Atlassian Rovo.
+
+The dashboard, issue panel, and investigation creation features work on Jira Cloud sites. The Rovo agent requires a Rovo-enabled site.
+
+To try the agent:
+
+1. Open **Rovo**.
+2. Navigate to **Agents**.
+3. Select **RetailFlow Analyst**.
+4. Try these example prompts:
+
+- Which orders need review?
+- Why does order RF-10441 look wrong?
+- Draft a customer message for order RF-10433.
+- Make that customer message more concise.
+- Add an apology to the customer message.
+
+The agent uses the same reconciliation engine as the dashboard and provides explanations grounded in application data.
+
+## Six Demonstration Orders
+
+| Order | Demonstration scenario |
 |---|---|
-| RF-10421 | Reconciled: weighed produce and a cheaper substitution, both with evidence |
-| RF-10428 | $8.50 unexplained variance |
-| RF-10433 | Pending: a $62.00 authorization hold is not a charge, nothing captured yet |
-| RF-10437 | Totals match, but a substitution has no evidence yet |
+| RF-10421 | Reconciled: weighed produce and a cheaper substitution, both supported by evidence |
+| RF-10428 | $8.50 unexplained variance requiring investigation |
+| RF-10433 | Pending: $62.00 authorization hold, not a captured charge |
+| RF-10437 | Totals match, but substitution evidence is missing |
 | RF-10441 | Captured charge is exactly double the expected total |
-| RF-10446 | Reconciled with no adjustments |
+| RF-10446 | Fully reconciled with no adjustments |
 
-## The Rovo agent
+## How the Rovo Agent Works
 
-**RetailFlow Analyst** answers using three read-only actions that share the same reconciliation engine as the dashboard:
+RetailFlow Analyst uses three read-only actions that share the dashboard's reconciliation engine.
 
-- `list-order-statuses`: which orders are reconciled, pending, or need review, and any linked investigation
-- `explain-order`: the full breakdown for one order
-- `draft-customer-explanation`: a careful customer message that never accuses anyone of overcharging
-
-Its instructions require it to quote only numbers returned by an action, keep authorization holds, captured charges and settlement separate, and remind the user to review any customer message before sending.
-
-## Permissions
-
-| Scope | Why |
+| Action | Purpose |
 |---|---|
-| `read:jira-work` | Read projects and issue types so investigations are created in a project that exists |
-| `write:jira-work` | Create the investigation issue and link it to the work item being viewed |
-| `storage:app` | Remember which orders already have an investigation |
+| `list-order-statuses` | Identifies reconciled, pending, and review-required orders, including linked investigations |
+| `explain-order` | Provides the complete reconciliation breakdown for an individual order |
+| `draft-customer-explanation` | Generates a careful customer-facing explanation without making unsupported accusations |
 
-## Data and privacy
+### Agent Guardrails
 
-Synthetic data only. RetailFlow stores order IDs, Jira issue keys and links, and timestamps in Forge storage. No personal data. No third-party services. See [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/TERMS.md](docs/TERMS.md).
+The agent is designed to:
 
-## How it is built
+- Quote numerical values only when returned by an application action.
+- Keep authorization holds, captured charges, and settlement status separate.
+- Avoid describing a discrepancy as an overcharge without supporting evidence.
+- Recommend verification when payment records require further investigation.
+- Remind users to review customer-facing messages before sending.
 
-- **Platform:** Atlassian Forge (Node.js runtime, UI Kit), with Forge key-value storage
-- **Modules:** `jira:globalPage` (dashboard), `jira:issueContext` (issue panel), `rovo:agent` and three `action` modules
-- **Code:** `app/src/core.js` holds the orders, the reconciliation engine, storage and project selection. `app/src/index.js` has the UI resolvers, `app/src/actions.js` has the Rovo actions, and `app/src/frontend/index.jsx` is the UI.
-- **Delivery:** deployed with Forge CLI through GitHub Actions workflows (development, production, and a Rovo-enabled demo site)
+The agent explains and drafts. A human remains responsible for decisions and actions.
 
-## Known limitations
+## Jira Permissions
 
-- Orders are built-in synthetic fixtures. Connecting real order, payment and evidence sources is the next step.
-- From the dashboard (no work item open), the investigation is created in an available project, preferring a project called ROA, then a software project, then a business project.
-- The agent is read-only. It explains and drafts, and a person acts.
+RetailFlow requests only the permissions needed for its demonstrated functionality.
 
-## Support
+| Permission | Purpose |
+|---|---|
+| `read:jira-work` | Reads projects and issue types to identify a valid destination for investigation issues |
+| `write:jira-work` | Creates investigation issues and links them to the Jira work item being viewed |
+| `storage:app` | Remembers which orders already have an associated investigation |
 
-https://github.com/u19725505-star/retailflow-forge/issues
+## Data & Privacy
+
+RetailFlow uses synthetic demonstration data exclusively.
+
+The application stores the following information in Atlassian Forge storage:
+
+- Demonstration order IDs.
+- Jira issue keys and links.
+- Investigation timestamps.
+
+**Privacy commitments:**
+
+- No real customer information.
+- No real payment information.
+- No real retailer transaction information.
+- No third-party services.
+- No external payment processing.
+
+Additional documentation:
+
+- [Privacy Policy](docs/PRIVACY.md)
+- [Terms of Use](docs/TERMS.md)
+
+## Technical Architecture
+
+**Platform:** Atlassian Forge  
+**Runtime:** Node.js  
+**Interface:** Forge UI Kit  
+**Storage:** Forge key-value storage  
+**AI Integration:** Atlassian Rovo
+
+### Forge Modules
+
+| Module | Responsibility |
+|---|---|
+| `jira:globalPage` | RetailFlow reconciliation dashboard |
+| `jira:issueContext` | Contextual RetailFlow panel within Jira issues |
+| `rovo:agent` | RetailFlow Analyst conversational agent |
+| Three `action` modules | Read-only reconciliation and customer-explanation operations |
+
+### Source Code Organization
+
+| File | Responsibility |
+|---|---|
+| `app/src/core.js` | Demonstration orders, reconciliation engine, storage, and project selection |
+| `app/src/index.js` | UI resolvers and application functionality |
+| `app/src/actions.js` | Rovo agent actions |
+| `app/src/frontend/index.jsx` | RetailFlow user interface |
+
+### Deployment
+
+RetailFlow is deployed using the Forge CLI through GitHub Actions workflows.
+
+The project includes workflows for:
+
+- Development deployment.
+- Production deployment.
+- Rovo-enabled demonstration site deployment.
+
+## Known Limitations
+
+- Orders are currently built-in synthetic fixtures. Integration with real order, payment, and supporting evidence sources would be a future development step.
+- When an investigation is created from the dashboard without an open Jira work item, RetailFlow selects an available project, preferring a project named `ROA`, followed by a software project, then a business project.
+- The Rovo agent is read-only. It explains reconciliation results and drafts customer communications but does not execute payment or refund operations.
+- Payment discrepancies require human verification against authoritative payment records.
+
+## Project Support
+
+Found a bug, have a question, or want to suggest an improvement?
+
+[**Report an Issue or Request Support on GitHub**](https://github.com/u19725505-star/retailflow-forge/issues)
+
+## Project Repository
+
+[**Umar's RetailFlow – GitHub Repository**](https://github.com/u19725505-star/retailflow-forge)
+
+---
+
+**RetailFlow — Turning grocery transaction discrepancies into transparent, evidence-based Jira investigations.**
