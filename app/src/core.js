@@ -174,10 +174,9 @@ export const saveInvestigation = async (orderId, record) => {
 };
 
 // Chooses where to create an investigation issue and which issue type to use,
-// so the app works on any Jira site, not only one with a project called ROA.
-// Inside an issue it uses that issue's own project. From the dashboard it
-// prefers a project called ROA, then a software project, then a business
-// project, then any project the user can see.
+// so the app works on any Jira site. Inside a work item it uses that item's
+// own project. From the dashboard it uses the first software project the
+// user can see, then a business project, then any visible project.
 export const chooseTarget = async (sourceKey) => {
   let projectKey = sourceKey ? sourceKey.split('-')[0] : null;
 
@@ -190,7 +189,6 @@ export const chooseTarget = async (sourceKey) => {
         const data = await search.json();
         const projects = data.values ?? [];
         const preferred =
-          projects.find((project) => project.key === 'ROA') ??
           projects.find((project) => project.projectTypeKey === 'software') ??
           projects.find((project) => project.projectTypeKey === 'business') ??
           projects[0];
