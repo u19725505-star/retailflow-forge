@@ -50,7 +50,7 @@ The animated workflow illustrates how order data moves through deterministic rec
 
 [![Watch the RetailFlow demonstration](https://img.youtube.com/vi/GoFF1bkYjHI/hqdefault.jpg)](https://www.youtube.com/watch?v=GoFF1bkYjHI)
 
-**Watch on YouTube:** [RetailFlow | Jira AI](https://www.youtube.com/watch?v=GoFF1bkYjHI)
+**Watch on YouTube:** [🛒 RetailFlow | Jira AI 🤖](https://www.youtube.com/watch?v=GoFF1bkYjHI)
 
 This demonstration walks through the live Jira workflow and the RetailFlow Analyst Rovo agent. It covers the same reconciliation logic across the dashboard, Jira work item, and conversational agent.
 
@@ -107,7 +107,7 @@ This section maps the project to the [Codegeist 2026 Official Rules](https://cod
 | Run consistently and function as described | The app uses deterministic fixtures and a shared reconciliation engine; the dashboard, issue panel, and Rovo actions use the same order model and assessment rules. |
 | Supply detailed setup instructions | This README documents installation, dashboard testing, issue investigation, and the separate Rovo prerequisite. |
 | Explain how the project meets the technology requirement | The Forge module map, code links, and architecture diagrams below identify the actual implementation. |
-| Provide a demonstration video | The public [RetailFlow demonstration on YouTube](https://www.youtube.com/watch?v=GoFF1bkYjHI) is linked in this README, with an edited transcript and feature-by-feature walkthrough below. The entrant must also provide the video URL in the Devpost submission form and ensure the video meets the official under-five-minute requirement. |
+| Provide a demonstration video | The public [RetailFlow demonstration on YouTube](https://www.youtube.com/watch?v=GoFF1bkYjHI) is linked in this README, with a feature-by-feature walkthrough below. The entrant must also provide the video URL in the Devpost submission form and ensure the video meets the official under-five-minute requirement. |
 | Provide a text description and category/bonus-prize write-up | This README explains the problem, users, functionality, technical implementation, and the relevant Best Agents module. The selected category and bonus-prize checkboxes must also be set in the Devpost submission. |
 
 ### Best Agents — Rovo/Assignable agents bonus
@@ -372,6 +372,7 @@ Read the [Privacy Policy](docs/PRIVACY.md) and [Terms of Use](docs/TERMS.md).
 | [`docs/architecture/001-forge-foundation.md`](docs/architecture/001-forge-foundation.md) | Original Forge architecture decision |
 | [`docs/architecture/002-system-and-judging-diagrams.md`](docs/architecture/002-system-and-judging-diagrams.md) | Detailed system, sequence, and decision-flow diagrams |
 | [`docs/images/retailflow-overview.svg`](docs/images/retailflow-overview.svg) | Project overview illustration |
+| [`docs/images/retailflow-3d-workflow.svg`](docs/images/retailflow-3d-workflow.svg) | Animated isometric workflow visualization |
 | [`.github/workflows/deploy-forge-production.yml`](.github/workflows/deploy-forge-production.yml) | Production Forge deployment workflow |
 | [`.github/workflows/provision-demo-site.yml`](.github/workflows/provision-demo-site.yml) | Rovo-enabled demo-site provisioning workflow |
 | [`.github/workflows/install-forge-app.yml`](.github/workflows/install-forge-app.yml) | Development-site installation workflow |
