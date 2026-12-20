@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">RetailFlow — 3D order assurance workflow</title>
+  <desc id="desc">An isometric animated visualization showing grocery order data flowing through reconciliation into Jira investigation and the RetailFlow Analyst Rovo agent.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a31"/><stop offset=".55" stop-color="#172746"/><stop offset="1" stop-color="#0b1427"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7cecff"/><stop offset="1" stop-color="#1689d8"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6a6ff"/><stop offset="1" stop-color="#7352d8"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af2c4"/><stop offset="1" stop-color="#27a879"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#dc923b"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243d64" stop-opacity=".95"/><stop offset="1" stop-color="#13233d" stop-opacity=".98"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="skewY(-25) scale(1 .82)"><path d="M38 0H0V38" fill="none" stroke="#6a91c2" stroke-opacity=".13" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1100" height="470" rx="24" fill="url(#bg)"/>
+  <rect width="1100" height="470" rx="24" fill="url(#grid)" opacity=".75"/>
+  <circle cx="190" cy="80" r="115" fill="#1b86bd" opacity=".08"><animate attributeName="opacity" values=".04;.12;.04" dur="7s" repeatCount="indefinite"/></circle>
+  <circle cx="900" cy="340" r="150" fill="#8260dc" opacity=".08"><animate attributeName="opacity" values=".04;.12;.04" dur="8s" repeatCount="indefinite"/></circle>
+  <text x="54" y="57" fill="#f3f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" letter-spacing=".4">RETAILFLOW</text>
+  <text x="55" y="82" fill="#9bb3d3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2.4">INTELLIGENT ORDER ASSURANCE</text>
+  <g opacity=".65" stroke="#6383ad" stroke-width="1.5" fill="none"><path d="M235 244H316"/><path d="M554 244H636"/><path d="M823 244H900"/></g>
+  <!-- moving signal along the workflow -->
+  <g filter="url(#glow)"><circle r="4.5" fill="#7cecff"><animateMotion dur="5.5s" repeatCount="indefinite" path="M235 244H900"/></circle><circle r="3" fill="#c5a7ff"><animateMotion dur="5.5s" begin="-2.7s" repeatCount="indefinite" path="M235 244H900"/></circle></g>
+  <!-- Order intake block -->
+  <g transform="translate(90 160)" filter="url(#shadow)">
+    <path d="M0 35L82 0L164 35L82 72Z" fill="#2b5b85" stroke="#75c9f3" stroke-opacity=".8"/>
+    <path d="M0 35V128L82 170V72Z" fill="#17456d" stroke="#4e9acb" stroke-opacity=".7"/>
+    <path d="M164 35V128L82 170V72Z" fill="#103451" stroke="#4e9acb" stroke-opacity=".7"/>
+    <path d="M33 48L82 25L131 48L82 73Z" fill="url(#cyan)"/>
+    <path d="M33 48V101L82 128V73Z" fill="#176da1"/>
+    <path d="M131 48V101L82 128V73Z" fill="#0e4d79"/>
+    <path d="M48 57L82 40L116 57" fill="none" stroke="#e4fbff" stroke-width="3" stroke-linecap="round"/>
+    <text x="82" y="198" text-anchor="middle" fill="#eaf6ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">ORDER INTAKE</text>
+    <text x="82" y="218" text-anchor="middle" fill="#9db8d8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Checkout + adjustments</text>
+    <g transform="translate(55 -34)"><rect width="54" height="22" rx="11" fill="#163b59" stroke="#4b9fc8"/><text x="27" y="15" text-anchor="middle" fill="#9deaff" font-size="10" font-family="Arial">INPUT</text></g>
+  </g>
+  <!-- Reconciliation core -->
+  <g transform="translate(365 142)" filter="url(#shadow)">
+    <path d="M0 55L94 7L188 55L94 104Z" fill="#51418e" stroke="#b8a2ff" stroke-width="1.3"/>
+    <path d="M0 55V165L94 215V104Z" fill="#302a66" stroke="#8e7ae0"/>
+    <path d="M188 55V165L94 215V104Z" fill="#211f50" stroke="#8e7ae0"/>
+    <path d="M47 57L94 33L141 57L94 82Z" fill="url(#violet)"/>
+    <path d="M47 57V111L94 136V82Z" fill="#6652b2"/>
+    <path d="M141 57V111L94 136V82Z" fill="#473b91"/>
+    <circle cx="94" cy="82" r="18" fill="#e6dcff" opacity=".95"/>
+    <path d="M84 82L91 89L105 73" fill="none" stroke="#47358b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M94 18V2" stroke="#c5b2ff" stroke-width="2"><animate attributeName="opacity" values=".3;1;.3" dur="2.2s" repeatCount="indefinite"/></path>
+    <text x="94" y="245" text-anchor="middle" fill="#f1edff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">RECONCILIATION</text>
+    <text x="94" y="265" text-anchor="middle" fill="#b7a9e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Expected vs. captured</text>
+    <g transform="translate(48 -35)"><rect width="92" height="22" rx="11" fill="#30295f" stroke="#9279e6"/><text x="46" y="15" text-anchor="middle" fill="#d3c6ff" font-size="10" font-family="Arial">DETERMINISTIC</text></g>
+  </g>
+  <!-- Jira issue card -->
+  <g transform="translate(665 145)" filter="url(#shadow)">
+    <path d="M0 34L78 0L156 34L78 72Z" fill="#2867a1" stroke="#81c6ff"/>
+    <path d="M0 34V143L78 183V72Z" fill="#164879" stroke="#5597d0"/>
+    <path d="M156 34V143L78 183V72Z" fill="#12365e" stroke="#5597d0"/>
+    <path d="M31 48L78 25L125 48L78 72Z" fill="#79c5ff"/>
+    <g transform="translate(47 42)">
+      <rect x="0" y="0" width="62" height="76" rx="5" fill="#eaf5ff" transform="skewY(-0)"/>
+      <path d="M12 17H50M12 29H45M12 41H50M12 53H38" stroke="#3673a8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="51" cy="63" r="7" fill="#36b98b"/>
+    </g>
+    <text x="78" y="211" text-anchor="middle" fill="#eaf5ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">JIRA INVESTIGATION</text>
+    <text x="78" y="231" text-anchor="middle" fill="#9fc8eb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Evidence • traceability</text>
+    <g transform="translate(43 -35)"><rect width="70" height="22" rx="11" fill="#143d65" stroke="#4f9bd7"/><text x="35" y="15" text-anchor="middle" fill="#bce2ff" font-size="10" font-family="Arial">WORKFLOW</text></g>
+  </g>
+  <!-- Rovo analyst orb -->
+  <g transform="translate(930 185)" filter="url(#shadow)">
+    <ellipse cx="55" cy="142" rx="73" ry="18" fill="#080f20" opacity=".45"/>
+    <path d="M55 0L113 30V98L55 128L-3 98V30Z" fill="#3f347e" stroke="#bba7ff" stroke-width="1.3"/>
+    <path d="M55 0L113 30L55 61L-3 30Z" fill="url(#violet)"/>
+    <path d="M-3 30L55 61V128L-3 98Z" fill="#453a91"/>
+    <path d="M113 30L55 61V128L113 98Z" fill="#2c286a"/>
+    <circle cx="55" cy="64" r="27" fill="#d8cbff" opacity=".94"/>
+    <path d="M42 65Q55 46 68 65Q55 84 42 65Z" fill="#644dc0"/>
+    <circle cx="55" cy="65" r="7" fill="#fff"/>
+    <circle cx="55" cy="65" r="3" fill="#3a2b86"/>
+    <circle cx="55" cy="64" r="39" fill="none" stroke="#c6b4ff" stroke-opacity=".7" stroke-width="1.5"><animate attributeName="r" values="34;44;34" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.75;.15" dur="3.2s" repeatCount="indefinite"/></circle>
+    <text x="55" y="164" text-anchor="middle" fill="#f1edff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">ROVO ANALYST</text>
+    <text x="55" y="184" text-anchor="middle" fill="#b9a9ee" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Explain • guide • draft</text>
+    <g transform="translate(18 -35)"><rect width="74" height="22" rx="11" fill="#30295f" stroke="#9279e6"/><text x="37" y="15" text-anchor="middle" fill="#d3c6ff" font-size="10" font-family="Arial">AI ASSIST</text></g>
+  </g>
+  <!-- floating data chips -->
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" filter="url(#shadow)">
+    <g transform="translate(270 120)"><rect width="92" height="27" rx="8" fill="url(#glass)" stroke="#4e9ec6"/><text x="46" y="18" text-anchor="middle" fill="#aeeeff">ORDER DATA</text><animateTransform attributeName="transform" type="translate" values="270 120;270 112;270 120" dur="4s" repeatCount="indefinite"/></g>
+    <g transform="translate(570 320)"><rect width="106" height="27" rx="8" fill="url(#glass)" stroke="#48b88f"/><text x="53" y="18" text-anchor="middle" fill="#a7f0cb">EVIDENCE CHECK</text><animateTransform attributeName="transform" type="translate" values="570 320;570 312;570 320" dur="4.8s" repeatCount="indefinite"/></g>
+    <g transform="translate(850 112)"><rect width="92" height="27" rx="8" fill="url(#glass)" stroke="#a78ce9"/><text x="46" y="18" text-anchor="middle" fill="#d9caff">HUMAN REVIEW</text><animateTransform attributeName="transform" type="translate" values="850 112;850 104;850 112" dur="4.4s" repeatCount="indefinite"/></g>
+  </g>
+  <path d="M55 408H1045" stroke="#5c79a0" stroke-opacity=".45"/>
+  <text x="55" y="438" fill="#9db2d0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="1.1">FROM CHECKOUT DISCREPANCY TO EVIDENCE-BASED ACTION</text>
+  <text x="1045" y="438" text-anchor="end" fill="#7e9abc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">FORGE  •  JIRA  •  ROVO</text>
+</svg>
