@@ -20,6 +20,12 @@ RetailFlow reconciles checkout estimates, fulfillment adjustments, authorization
 
 ![RetailFlow order assurance overview](docs/images/retailflow-overview.svg)
 
+### 3D workflow visualization
+
+![RetailFlow 3D animated workflow](docs/images/retailflow-3d-workflow.svg)
+
+The animated workflow illustrates how order data moves through deterministic reconciliation into a traceable Jira investigation, with RetailFlow Analyst providing AI-assisted explanations and drafts.
+
 ---
 
 ## Contents
