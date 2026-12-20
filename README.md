@@ -18,8 +18,7 @@ RetailFlow reconciles order adjustments, authorization holds, captured charges, 
 
 ## Install RetailFlow
 
-[**Click here to install RetailFlow in Jira**](https://developer.atlassian.com/console/install/6ebd901c-1cc3-4eef-999a-36c00e2828c6?signature=AYABeOHbzN%2FIamYgJh5Lb0eXjvwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBjMnuV%2Bo3ffkDImXMsC5q5wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJEn5RmKpX1R4yPpOQIBEIA7PMNoV%2FjdZYtupfnZUPSPYNEOevRDOHsccZtrMtnPBbUyDtvv%2Fjm1BaXspHRRZyI28lZlr2ZFiyW3gYIAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE3F4Pw%2BEx1HomAC%2BlRKg37AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjtPbPRg4TqTMy1tuAgEQgDvlci1xd1Wb3xyTf7iaSrV%2FGm%2FSmFNuo0tby6kN5WsR6hnIGCpJJIURhK6AixWkXc%2Bv09dWUNK4NQgLVgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVHeaQJc5g3nKXxYmyY4RxUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxW1RaO0bdxMg3htYwCARCAOxSfI67TK2uvpFWvLZpt2lPZ75OiMxYX%2BEJsrQwSQ3cRQ5wIZIHy1c4znM8jGKH6oLwKWTnSzATi6PAOAgAAAAAMAAAQAAAAAAAAAAAAAAAAAM2%2BK71hcNhgIN5wpa4adnP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLJKdwSrPlvDNNNGjQBf82tgUwHnzirt8Ivl8Bw1wZdywQQzjR6IMgitd7vwWpAsKfq%2F5DrcSzRGyuQLxLwiObEzO0%3D&product=jira)
-
+[**Click here to install RetailFlow in Jira**](https://developer.atlassian.com/console/install/6ebd901c-1cc3-4eef-999a-36c00e2828c6?signature=AYABeOHbzN%2FIamYgJh5Lb0eXjvwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBjMnuV%2Bo3ffkDImXMsC5q5wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJEn5RmKpX1R4yPpOQIBEIA7PMNoV%2FjdZYtupfnZUPSPYNEOevRDOHsccZtrMtnPBbUyDtvv%2Fjm1BaXspHRRZyI28lZlr2ZFiyW3gYIAB2F3cy1rbXM4S2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE3F4Pw%2BEx1HomAC%2BlRKg37AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjtPbPRg4TqTMy1tuAgEQgDvlci1xd1Wb3xyTf7iaSrV%2FGm%2FSmFNuo0tby6kN5WsR6hnIGCpJJIURhK6AixWkXc%2Bv09dWUNK4NQgLVgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVHeaQJc5g3nKXxYmyY4RxUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxW1RaO0bdxMg3htYwCARCAOxSfI67TK2uvpFWvLZpt2lPZ75OiMxYX%2BEJsrQwSQ3cRQ5wIZIHy1c4znM8jGKH6oLwKWTnSzATi6PAOAgAAAAAMAAAQAAAAAAAAAAAAAAAAAM2%2BK71hcNhgIN5wpa4adnP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLJKdwSrPlvDNNNGjQBf82tgUwHnzirt8Ivl8Bw1wZdywQQzjR6IMgitd7vwWpAsKfq%2F5DrcSzRGyuQLxLwiObEzO0%3D&product=jira)
 
 You must be a Jira site administrator to install the application. The Atlassian consent screen displays the requested permissions.
 
@@ -40,14 +39,34 @@ You must be a Jira site administrator to install the application. The Atlassian 
 
 **RetailFlow Analyst** brings conversational order investigation to Jira through Atlassian Rovo.
 
-The dashboard, issue panel, and investigation creation features work on Jira Cloud sites. The Rovo agent requires a Rovo-enabled site.
+The dashboard, issue panel, and investigation creation features work on Jira Cloud sites. The Rovo agent requires Rovo to be available and AI-powered features to be enabled on the Jira site where RetailFlow is installed.
 
-To try the agent:
+### Rovo availability and judge setup
 
-1. Open **Rovo**.
-2. Navigate to **Agents**.
-3. Select **RetailFlow Analyst**.
-4. Try these example prompts:
+**Important: the RetailFlow installation link installs the Forge app; it does not add a Rovo subscription to the receiving Atlassian organization or enable Rovo on that site.** Rovo is an Atlassian platform capability whose availability depends on the receiving organization's Atlassian Cloud plan and site configuration.
+
+According to Atlassian's current documentation:
+
+- Rovo is included with eligible Jira, Confluence, Jira Service Management, and other Atlassian Cloud **Standard, Premium, and Enterprise** subscriptions. A separate Rovo purchase is not required when the organization already has an eligible subscription.
+- Rovo Chat and Rovo Agents are AI-powered features. The site's administrator must have **AI-powered LLM features** enabled for the site.
+- Atlassian Forge **demo development sites** include enterprise editions of Jira, Confluence, Jira Service Management, and Rovo. These are an Atlassian-provided environment for developing and testing Forge apps with Rovo.
+
+If Rovo Chat is not visible after installing RetailFlow, first check whether the Jira site has an eligible Atlassian Cloud subscription and whether its administrator has enabled AI-powered LLM features. A free Atlassian developer site may not expose Rovo Chat. For a Rovo-enabled Forge test environment, use an Atlassian Forge demo development site, as described in [Atlassian's demo-site documentation](https://developer.atlassian.com/platform/forge/provision-a-demo-development-site/).
+
+**The Codegeist 2026 Official Rules require an installation link and detailed instructions for any configuration or integrations needed in the judges' environment. They do not state that the app installation link itself supplies Rovo access or that every judge site has Rovo enabled.** The Best Agents bonus-prize eligibility specifically includes Forge apps that use the `rovo:agent` module. RetailFlow declares this module in its Forge manifest.
+
+### Find RetailFlow Analyst
+
+Once Rovo Chat is available on the Jira site:
+
+1. Open **Rovo Chat**.
+2. Open the agent selector and choose **Browse agents** (the label may vary by Jira experience).
+3. Search for **RetailFlow Analyst**.
+4. Select the agent and start a conversation.
+
+If the agent is not listed, confirm that the production RetailFlow app is installed on that same Jira site and that Rovo AI features are enabled there. Agent availability can also be subject to Atlassian's Rovo agent safety screening.
+
+### Example prompts
 
 - Which orders need review?
 - Why does order RF-10441 look wrong?
@@ -111,7 +130,6 @@ The application stores the following information in Atlassian Forge storage:
 - Investigation timestamps.
 
 **Privacy commitments:**
-
 - No real customer information.
 - No real payment information.
 - No real retailer transaction information.
