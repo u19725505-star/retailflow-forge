@@ -28,6 +28,7 @@ RetailFlow reconciles checkout estimates, fulfillment adjustments, authorization
 - [Codegeist 2026: requirements and eligibility](#codegeist-2026-requirements-and-eligibility)
 - [How RetailFlow maps to the judging criteria](#how-retailflow-maps-to-the-judging-criteria)
 - [Judge quick start](#judge-quick-start)
+- [Demonstration video and walkthrough](#demonstration-video-and-walkthrough)
 - [Rovo availability: important site prerequisite](#rovo-availability-important-site-prerequisite)
 - [Product capabilities](#product-capabilities)
 - [Demonstration orders and test cases](#demonstration-orders-and-test-cases)
@@ -37,6 +38,44 @@ RetailFlow reconciles checkout estimates, fulfillment adjustments, authorization
 - [Repository map and deployment](#repository-map-and-deployment)
 - [Known boundaries](#known-boundaries)
 - [Official references](#official-references)
+
+## Demonstration video and walkthrough
+
+[![Watch the RetailFlow demonstration](https://img.youtube.com/vi/GoFF1bkYjHI/hqdefault.jpg)](https://www.youtube.com/watch?v=GoFF1bkYjHI)
+
+**Watch on YouTube:** [RetailFlow | Jira AI](https://www.youtube.com/watch?v=GoFF1bkYjHI)
+
+This demonstration walks through the live Jira workflow and the RetailFlow Analyst Rovo agent. It covers the same reconciliation logic across the dashboard, Jira work item, and conversational agent.
+
+### Demonstration highlights
+
+1. **Dashboard overview:** Six synthetic orders are presented: two reconciled, one pending, and three requiring review.
+2. **RF-10428 reconciliation:** A $140.00 checkout estimate less a verified $1.50 fulfillment adjustment produces an expected total of $138.50. The recorded capture is $147.00, leaving an unexplained $8.50 variance.
+3. **Contextual Jira analysis:** The same assessment appears in the Jira work-item context, keeping the investigation where the team already works.
+4. **Investigation creation:** A user action creates a Jira investigation containing the order breakdown and evidence context, then links it to the originating work item. The existing investigation reference is retained so the workflow can recognize the issue after a reload and avoid creating a duplicate.
+5. **RetailFlow Analyst:** The Rovo agent lists orders requiring review and recognizes that RF-10428 is already linked to a Jira investigation.
+6. **RF-10441 explanation:** The agent explains that the $140.30 capture is exactly twice the $70.15 expected total. It flags a possible duplicate-capture signal and recommends checking authoritative payment records rather than declaring an overcharge.
+7. **RF-10433 customer-message draft:** The agent drafts a careful message for a pending order, distinguishes the $62.00 authorization hold from a captured charge, and identifies $54.51 as the expected final total. The user can refine the draft, including adding an apology or making it more concise. A person reviews the message; the app does not send it.
+
+### Edited video transcript
+
+> Welcome, judges. Grocery teams sometimes receive orders where the final captured charge does not match the checkout estimate. RetailFlow is a Forge app for Jira that helps teams investigate those differences.
+>
+> The dashboard contains six demonstration orders: two reconciled, one pending, and three requiring review.
+>
+> I will open order **RF-10428** and review its breakdown. The checkout estimate is **$140.00**. A verified fulfillment adjustment of **−$1.50** means the expected final total is **$138.50**. The captured charge is **$147.00**, leaving an unexplained **$8.50 variance**. RetailFlow explains that the captured charge differs from the calculated expected final total and recommends reviewing the underlying fulfillment and evidence before drawing a conclusion.
+>
+> I will now open the Jira board and select **RF-10428** from the RetailFlow dropdown. The same reconciliation message appears in the work-item context. The same analysis is available where the team already works.
+>
+> Next, I will select **Create investigation issue**. With one action, RetailFlow creates a Jira issue containing the full order breakdown and links it to the originating work item. Opening the issue shows the order identifier, amount, and supporting evidence context. Returning to the board, the dropdown displays the linked investigation key and issue title. After reloading the browser, RetailFlow still recognizes the existing investigation, helping prevent duplicate issue creation.
+>
+> Next is the **RetailFlow Analyst** Rovo agent. It uses the same reconciliation engine. I will ask which orders need review. The agent returns the review list and recognizes that RF-10428 is already linked to a Jira issue.
+>
+> I will then ask what caused the variance for **RF-10441**. The agent explains the order using the values returned by its actions. The captured amount is exactly twice the expected total, so it identifies a possible duplicate-capture signal and recommends verifying the payment records. It does not label the situation an overcharge.
+>
+> Finally, I will ask the agent to draft a customer message for **RF-10433**. The order is pending. The **$62.00 authorization hold is not a captured charge**, and the expected final total is **$54.51**. The agent produces a careful customer-facing draft that remains subject to human review. I can refine it by adding an apology and then make it more concise. The message is not sent automatically.
+>
+> Thank you for watching.
 
 ## Project at a glance
 
@@ -78,7 +117,7 @@ This section maps the project to the [Codegeist 2026 Official Rules](https://cod
 | Run consistently and function as described | The app uses deterministic fixtures and a shared reconciliation engine; the dashboard, issue panel, and Rovo actions use the same order model and assessment rules. |
 | Supply detailed setup instructions | This README documents installation, dashboard testing, issue investigation, and the separate Rovo prerequisite. |
 | Explain how the project meets the technology requirement | The Forge module map, code links, and architecture diagrams below identify the actual implementation. |
-| Provide a demonstration video | The official rules require a public YouTube demonstration under five minutes. The entrant must provide the video URL in the Devpost submission form. Judges should use the installation link and steps in this README for hands-on testing. |
+| Provide a demonstration video | The public [RetailFlow demonstration on YouTube](https://www.youtube.com/watch?v=GoFF1bkYjHI) is linked in this README, with an edited transcript and feature-by-feature walkthrough below. The entrant must also provide the video URL in the Devpost submission form and ensure the video meets the official under-five-minute requirement. |
 | Provide a text description and category/bonus-prize write-up | This README explains the problem, users, functionality, technical implementation, and the relevant Best Agents module. The selected category and bonus-prize checkboxes must also be set in the Devpost submission. |
 
 ### Best Agents — Rovo/Assignable agents bonus
