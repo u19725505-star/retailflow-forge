@@ -94,7 +94,7 @@ RetailFlow's [Forge manifest](app/manifest.yml) declares:
 
 The agent is implemented in the deployed app manifest and its handlers are in [`app/src/actions.js`](app/src/actions.js). The working development demonstration has been used to exercise RetailFlow Analyst.
 
-**Eligibility is not the same as guaranteed availability in every judge tenant.** The general project requirements still require successful installation and a functioning project in the judge's test environment. Rovo must also be available in that environment, and Atlassian applies its Rovo agent safety screening. The installation link alone cannot grant Rovo access to a tenant that does not have it.
+**Best Agents eligibility:** the manifest's `rovo:agent` declaration is the qualifying implementation element for this bonus category. Atlassian's Forge product team has publicly clarified in the [Codegeist 2026 judge-environment discussion](https://community.developer.atlassian.com/t/codegeist-2026-will-judges-test-sites-have-rovo-enabled-and-is-the-forge-llm-module-available-on-them/103823) that judges will use the same Forge demo sites, which include Rovo, and that the installation link is site-agnostic. Judges can install the app into their assigned test sites; they do not need the entrant to provision Rovo for them. Atlassian's normal agent safety screening still applies.
 
 ### Other bonus prizes — scope clarity
 
@@ -178,6 +178,12 @@ Useful official guidance:
 
 Atlassian Forge demo development sites are provisioned with enterprise editions of Jira, Confluence, Jira Service Management, and Rovo. They are a documented environment for developing and testing Forge apps with Rovo.
 
+### What Atlassian has clarified about Codegeist judging environments
+
+The Atlassian Forge product team's public answer in the [Codegeist judge-environment discussion](https://community.developer.atlassian.com/t/codegeist-2026-will-judges-test-sites-have-rovo-enabled-and-is-the-forge-llm-module-available-on-them/103823) states that **judges will use the same demo sites, which include Rovo**, and that the **installation link is site-agnostic**. Judges will install submissions into their own test sites; the entrant does not need to give judges access to the entrant's personal development tenant or arrange a Rovo subscription for each judge.
+
+This is different from testing the link in an ordinary personal or production Jira tenant. A tenant that reports “Rovo is disabled on this site” does not establish that the Codegeist judge demo sites will have the same restriction. The Rovo-enabled development site remains the appropriate environment for verifying RetailFlow Analyst before submission.
+
 ### Find RetailFlow Analyst
 
 After RetailFlow is installed on a site where Rovo is available:
@@ -196,7 +202,7 @@ Try:
 
 If Rovo Chat is absent, first check the receiving organization's plan, verified-domain eligibility, and Rovo access settings with its Atlassian organization administrator. If Rovo Chat is available but RetailFlow Analyst is missing, verify that RetailFlow is installed on that same site and consult the [Forge Rovo agent documentation](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/). Atlassian may screen Rovo agents before or during availability.
 
-**Judge-environment note:** A judge can install and test the Jira dashboard and investigation workflow without using Rovo Chat. To evaluate the Rovo portion, the test site must separately satisfy Atlassian's Rovo requirements. The README documents this dependency so that the absence of Rovo on a judge's tenant is not mistaken for a missing Forge module or a different installation link.
+**Judge-environment note:** Atlassian's Forge product team has stated that Codegeist judges will use Forge demo sites that include Rovo. The installation link is site-agnostic, so judges can install RetailFlow into their assigned demo sites and test the Jira workflow and Rovo Analyst there. The Jira dashboard and investigation workflow remain independently useful app surfaces; Rovo is not a prerequisite for the core Codegeist entry, but it is relevant to the Best Agents bonus.
 
 ## Product capabilities
 
@@ -349,7 +355,7 @@ The app is built and deployed with the Forge CLI through GitHub Actions. The pro
 - No payment capture, refund, void, or settlement operation is performed.
 - A variance is not proof of loss, fraud, or an overcharge; authoritative records must be reviewed.
 - Customer messages are drafts and are not sent by the app.
-- Rovo availability depends on the receiving Atlassian organization and site. The Forge installation link does not provide a Rovo subscription or bypass Atlassian access controls.
+- Rovo availability for ordinary customer/entrant sites depends on the receiving Atlassian organization and site. The Forge installation link does not activate Rovo on arbitrary sites. For Codegeist judging specifically, Atlassian's Forge product team has stated that judges use Rovo-enabled Forge demo sites.
 - Agent availability can be subject to Atlassian's Rovo safety screening.
 
 ## Official references
@@ -359,6 +365,7 @@ The app is built and deployed with the Forge CLI through GitHub Actions. The pro
 - [Atlassian Forge — Distribute your apps](https://developer.atlassian.com/platform/forge/distribute-your-apps/)
 - [Atlassian Forge — Rovo agent module reference](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/)
 - [Atlassian Forge — Provision a demo development site](https://developer.atlassian.com/platform/forge/provision-a-demo-development-site/)
+- [Atlassian Developer Community — Codegeist judge test sites and Rovo (Atlassian Forge product-team response)](https://community.developer.atlassian.com/t/codegeist-2026-will-judges-test-sites-have-rovo-enabled-and-is-the-forge-llm-module-available-on-them/103823)
 - [Atlassian Support — Manage Rovo access](https://support.atlassian.com/organization-administration/docs/manage-rovo-access/)
 - [Atlassian Support — How Rovo credits work](https://support.atlassian.com/rovo/docs/rovo-usage-limits/)
 
