@@ -3,6 +3,7 @@
 **Grocery Order, Fulfillment & Payment Assurance for Jira**
 
 [![Atlassian Forge](https://img.shields.io/badge/Platform-Atlassian%20Forge-0052CC?logo=atlassian)](https://developer.atlassian.com/platform/forge/)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=GoFF1bkYjHI)
 [![Jira Cloud](https://img.shields.io/badge/Integration-Jira%20Cloud-0052CC?logo=jira)](https://www.atlassian.com/software/jira)
 [![Rovo Agent](https://img.shields.io/badge/AI-Rovo%20Agent-6554C0)](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/)
 [![Codegeist 2026](https://img.shields.io/badge/Hackathon-Codegeist%202026-172B4D)](https://codegeist2026.devpost.com/)
