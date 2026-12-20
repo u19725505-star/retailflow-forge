@@ -58,26 +58,6 @@ This demonstration walks through the live Jira workflow and the RetailFlow Analy
 6. **RF-10441 explanation:** The agent explains that the $140.30 capture is exactly twice the $70.15 expected total. It flags a possible duplicate-capture signal and recommends checking authoritative payment records rather than declaring an overcharge.
 7. **RF-10433 customer-message draft:** The agent drafts a careful message for a pending order, distinguishes the $62.00 authorization hold from a captured charge, and identifies $54.51 as the expected final total. The user can refine the draft, including adding an apology or making it more concise. A person reviews the message; the app does not send it.
 
-### Edited video transcript
-
-> Welcome, judges. Grocery teams sometimes receive orders where the final captured charge does not match the checkout estimate. RetailFlow is a Forge app for Jira that helps teams investigate those differences.
->
-> The dashboard contains six demonstration orders: two reconciled, one pending, and three requiring review.
->
-> I will open order **RF-10428** and review its breakdown. The checkout estimate is **$140.00**. A verified fulfillment adjustment of **−$1.50** means the expected final total is **$138.50**. The captured charge is **$147.00**, leaving an unexplained **$8.50 variance**. RetailFlow explains that the captured charge differs from the calculated expected final total and recommends reviewing the underlying fulfillment and evidence before drawing a conclusion.
->
-> I will now open the Jira board and select **RF-10428** from the RetailFlow dropdown. The same reconciliation message appears in the work-item context. The same analysis is available where the team already works.
->
-> Next, I will select **Create investigation issue**. With one action, RetailFlow creates a Jira issue containing the full order breakdown and links it to the originating work item. Opening the issue shows the order identifier, amount, and supporting evidence context. Returning to the board, the dropdown displays the linked investigation key and issue title. After reloading the browser, RetailFlow still recognizes the existing investigation, helping prevent duplicate issue creation.
->
-> Next is the **RetailFlow Analyst** Rovo agent. It uses the same reconciliation engine. I will ask which orders need review. The agent returns the review list and recognizes that RF-10428 is already linked to a Jira issue.
->
-> I will then ask what caused the variance for **RF-10441**. The agent explains the order using the values returned by its actions. The captured amount is exactly twice the expected total, so it identifies a possible duplicate-capture signal and recommends verifying the payment records. It does not label the situation an overcharge.
->
-> Finally, I will ask the agent to draft a customer message for **RF-10433**. The order is pending. The **$62.00 authorization hold is not a captured charge**, and the expected final total is **$54.51**. The agent produces a careful customer-facing draft that remains subject to human review. I can refine it by adding an apology and then make it more concise. The message is not sent automatically.
->
-> Thank you for watching.
-
 ## Project at a glance
 
 | Item | Implementation |
