@@ -16,17 +16,6 @@ RetailFlow helps grocery operations teams answer one important question:
 
 RetailFlow reconciles checkout estimates, fulfillment adjustments, authorization holds, captured charges, evidence, and settlement status. It identifies orders that need review and turns them into traceable Jira investigations. **RetailFlow treats a mismatch as a reason to investigate—not proof of an overcharge.**
 
-> **Demo data notice:** All six orders are synthetic demonstration fixtures. No real retailer, customer, or payment data is used.
-
-![RetailFlow order assurance overview](docs/images/retailflow-overview.svg)
-
-### 3D workflow visualization
-
-![RetailFlow 3D animated workflow](docs/images/retailflow-3d-workflow.svg)
-
-The animated workflow illustrates how order data moves through deterministic reconciliation into a traceable Jira investigation, with RetailFlow Analyst providing AI-assisted explanations and drafts.
-
----
 
 ## Contents
 
